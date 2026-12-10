@@ -32,8 +32,7 @@ html { color-scheme: dark; }
 
 /* ---------- база ---------- */
 body {
-  background: radial-gradient(1200px 600px at 100% -10%, rgba(139,147,247,.12), transparent 60%), var(--bg) !important;
-  background-attachment: fixed !important;
+  background: var(--bg) !important;
   color: var(--text) !important;
   /* шрифт НЕ меняем: смена метрик даёт микро-сдвиги вёрстки */
 }
@@ -68,37 +67,51 @@ header.head h1 a, header.head h2 a { color: var(--link) !important; }
 .l-top_menu-v2 .menu-icon.contest:after, .l-top_menu-v2 .menu-icon.mail:after,
 .l-top_menu-v2 .menu-dropdown > span[data-unread_count]::after { background-color: var(--accent) !important; color: #fff !important; }
 
-/* ---------- заголовки разделов ---------- */
+/* ---------- заголовки разделов ----------
+   без скруглений: широкие полосы со скруглением выглядят «обрезанными» */
 .headline, .midheadline, .subheadline {
   background-color: var(--surface-2) !important;
   color: var(--text) !important;
   border-color: var(--border) !important;
-  border-radius: 12px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 .headline > a, .midheadline > a, .subheadline > a { color: var(--text) !important; }
 .headline > a:hover, .midheadline > a:hover, .subheadline > a:hover { color: var(--accent) !important; }
 
-/* ---------- карточки: цвет + скругление + мягкая тень ---------- */
-.b-topic, .b-comment > .inner, .b-message > .inner, .b-catalog_entry {
+/* ---------- карточки: только цвет + аккуратное скругление, без теней ---------- */
+.b-topic, .b-message > .inner {
   background-color: var(--surface) !important;
   border-color: var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
 }
-.b-topic, .b-comment > .inner, .b-message > .inner, .b-catalog_entry,
-.tooltip-inner, .b-input input, .b-input textarea, select,
-.b-link_button, .b-tag, .b-tag[href] { border-radius: 12px !important; }
-.b-topic, .b-comment > .inner, .b-message > .inner, .b-catalog_entry {
-  border-radius: 16px !important;
-  box-shadow: 0 2px 8px rgba(0,0,0,.35) !important;
+/* комментарии — это строки списка, скруглять их нельзя (выглядит рвано) */
+.b-comment > .inner {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
-.b-catalog_entry .cover, .b-catalog_entry .cover img, .b-catalog_entry .image-decor img,
-.p-profiles .profile-head .c-history .entry img { border-radius: 12px !important; }
-
-/* ---------- кнопки ---------- */
-.b-button, .b-form input[type=submit], .b-poll .poll-actions .vote, .b-poll .poll-actions .abstain {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
-  color: #fff !important;
+/* сетка постеров: карточка без скругления, скругляем только сам постер */
+.b-catalog_entry {
+  background-color: transparent !important;
   border-color: transparent !important;
-  border-radius: 999px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.tooltip-inner, .b-input input, .b-input textarea, select,
+.b-link_button { border-radius: 8px !important; }
+.b-catalog_entry .cover, .b-catalog_entry .cover img, .b-catalog_entry .image-decor img,
+.p-profiles .profile-head .c-history .entry img { border-radius: 8px !important; }
+
+/* ---------- кнопки: ровный акцент, без градиентов и «таблеток» ---------- */
+.b-button, .b-form input[type=submit], .b-poll .poll-actions .vote, .b-poll .poll-actions .abstain {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-color: var(--accent) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
 }
 .b-link_button { background-color: var(--surface-2) !important; color: var(--text-2) !important; border-color: var(--border) !important; }
 .b-link_button.dark { background-color: var(--surface-3) !important; color: var(--text) !important; border-color: var(--border) !important; }
@@ -220,26 +233,26 @@ a.navigation-node.is-active {
 
 /* ---------- профиль ---------- */
 .p-profiles .profile-head {
-  background: linear-gradient(135deg, rgba(139,147,247,.12), transparent 55%), var(--surface) !important;
+  background: var(--surface) !important;
   border-color: var(--border) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 2px 8px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.25) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
 }
 /* имя профиля — это <h1>, делаем ярким */
 .p-profiles .profile-head .c-brief .head h1,
 .p-profiles .profile-head h1 { color: var(--text) !important; }
 
-/* круглые аватарки с мягкой тенью */
+/* круглые аватарки, без тяжёлой тени */
 .b-user.avatar img, .p-profiles .profile-head .c-brief .avatar img,
 .b-user.named_avatar img, .b-club .logo,
 .b-comment > .inner header img, .l-top_menu-v2 .menu-dropdown.profile > span img {
   border-radius: 50% !important;
-  box-shadow: 0 4px 14px rgba(0,0,0,.4) !important;
+  box-shadow: none !important;
 }
 
-/* статы: цвет + градиент, высоту НЕ трогаем */
-.c-lists-info .b-stats_bar .bar { border-radius: 8px !important; }
-.b-stats_bar .bar .first { background: linear-gradient(90deg, #7c84f0, var(--accent-2)) !important; }
+/* статы: ровный акцент, высоту НЕ трогаем */
+.c-lists-info .b-stats_bar .bar { border-radius: 6px !important; }
+.b-stats_bar .bar .first { background: var(--accent) !important; }
 .b-stats_bar .bar .second, .b-stats_bar .bar .third { background-color: var(--surface-3) !important; }
 .b-stats_bar .bar .first, .b-stats_bar .bar .second, .b-stats_bar .bar .third { color: #fff !important; }
 .b-stats_bar .stat_names .stat_name .size { color: var(--text-2) !important; }
